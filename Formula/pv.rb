@@ -3,41 +3,50 @@
 class Pv < Formula
   desc "Pocket Vault host CLI: fetch, decrypt and verify encrypted recordings"
   homepage "https://github.com/ohrynets/homebrew-tap"
-  version "0.2.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.2.0/pv-v0.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "a7f810676e8559fce2c151190bb1cfb399ce7d96ff7bbd2f9dee00da84bfba0d"
+      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.2.1/pv-v0.2.1-aarch64-apple-darwin.tar.gz"
+      sha256 "9b6060be729c88d9ecb5c6aa1ff4e4c46780698711e67fc8a78b8c4cf6b76c31"
     end
     on_intel do
-      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.2.0/pv-v0.2.0-x86_64-apple-darwin.tar.gz"
-      sha256 "44a31885e867d2a7ca74bbbb978cb716122485d47d5911cbf66fa12d12ad368a"
+      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.2.1/pv-v0.2.1-x86_64-apple-darwin.tar.gz"
+      sha256 "964f00a531c8322a86f1decf6b23a48f9f933e42165a3c3b7373bc033dfbf87f"
     end
   end
 
   on_linux do
     # No arm64 Linux build is published.
     on_intel do
-      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.2.0/pv-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8c3a343a91b5b1bc7f207356079b70f6703d1e1142aad24651e38652ca51fd5a"
+      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.2.1/pv-v0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "6423b272a6811d22a741a49096bfb2e6ef5e37b37bfc433d2ecf1dad5fc7282b"
     end
     depends_on "pcsc-lite"
     depends_on "systemd"
   end
 
   def install
-    bin.install "pv"
+    bin.install "pv", "pv-skill-install"
+    pkgshare.install "skills"
   end
 
   def caveats
-    return unless OS.linux?
-
-    "YubiKey commands need the pcscd service running on this machine."
+    text = <<~EOS
+      Claude skills for operating pv come with it. To let Claude Code
+      use them, run once:
+        pv-skill-install
+      It links them into ~/.claude/skills; the links follow later
+      upgrades of pv. To take them out again:
+        pv-skill-install --remove
+    EOS
+    text += "\nYubiKey commands need the pcscd service running on this machine.\n" if OS.linux?
+    text
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/pv --version")
+    assert_match "pv-recordings", shell_output("#{bin}/pv-skill-install --list")
   end
 end
