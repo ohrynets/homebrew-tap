@@ -3,25 +3,25 @@
 class Pv < Formula
   desc "Pocket Vault host CLI: fetch, decrypt and verify encrypted recordings"
   homepage "https://github.com/ohrynets/homebrew-tap"
-  version "0.3.0"
+  version "0.4.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.3.0/pv-v0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "3ad3aca315696991f4fec7231f01e2d404e6893fbd4024a5f4aca966cfb1b3fa"
+      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.4.0/pv-v0.4.0-aarch64-apple-darwin.tar.gz"
+      sha256 "44d45d324a635fbe46c3bbfed69985408fb8baed59d34380784735b504c0cf3a"
     end
     on_intel do
-      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.3.0/pv-v0.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 "3066e3ae765ab3fb6453e39bc229bf6f3e5986e9e515ec61691889e4b6b08011"
+      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.4.0/pv-v0.4.0-x86_64-apple-darwin.tar.gz"
+      sha256 "1bbb044218cb8f0abe99e68e8d4c6826bc7e4c5d48305ce5fe5d36bdb593ac27"
     end
   end
 
   on_linux do
     # No arm64 Linux build is published.
     on_intel do
-      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.3.0/pv-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "115b24e5a90e10f598532d53d1e1f05419c72561fe0c8d5888b3c3bcd5a8e830"
+      url "https://github.com/ohrynets/homebrew-tap/releases/download/v0.4.0/pv-v0.4.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "3b2cae29f8e57f350689eb7aefa724f1a2b77b4c4693f13930f117cca033c095"
     end
     depends_on "pcsc-lite"
     depends_on "systemd"
